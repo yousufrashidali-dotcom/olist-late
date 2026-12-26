@@ -1,3 +1,5 @@
+.bail on
+
 DROP TABLE IF EXISTS orders; 
 
 CREATE TABLE orders (
@@ -13,4 +15,29 @@ CREATE TABLE orders (
 
 .import --csv --skip 1 data/olist_orders_dataset.csv orders
 
-SELECT COUNT(*) FROM orders
+SELECT COUNT(*) FROM orders;
+
+DROP TABLE IF EXISTS items;
+
+CREATE TABLE order_items (
+
+    order_id                      TEXT,
+    order_item_id                 INTEGER,
+    product_id                    TEXT,
+    seller_id                     TEXT,
+    shipping_limit_date           TEXT,
+    price                         REAL,
+    freight_value                 REAL,
+    PRIMARY KEY(order_id, order_item_id)
+
+
+);
+
+
+.import --csv --skip 1 data/olist_order_items_dataset.csv order_items
+
+SELECT COUNT(*) FROM order_items;
+
+
+
+
