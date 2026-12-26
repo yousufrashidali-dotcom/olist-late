@@ -17,7 +17,7 @@ CREATE TABLE orders (
 
 SELECT COUNT(*) FROM orders;
 
-DROP TABLE IF EXISTS items;
+DROP TABLE IF EXISTS order_items;
 
 CREATE TABLE order_items (
 
@@ -39,5 +39,38 @@ CREATE TABLE order_items (
 SELECT COUNT(*) FROM order_items;
 
 
+DROP TABLE IF EXISTS customers;
 
 
+
+CREATE TABLE customers(
+
+    customer_id TEXT PRIMARY KEY,
+    customer_unique_id TEXT,
+    custoer_zip_code_prefix TEXT,
+    customer_city TEXT,
+    customer_state TEXT
+
+);
+
+
+.import --csv --skip 1 data/olist_customers_dataset.csv customers
+
+SELECT COUNT(*) FROM customers;
+
+
+DROP TABLE IF EXISTS sellers;
+
+CREATE TABLE sellers (
+
+    seller_id TEXT PRIMARY KEY,
+    seller_zip_code_prefix TEXT,
+    seller_city TEXT,
+    seller_state TEXT
+
+);
+
+
+.import --csv --skip 1 data/olist_sellers_dataset.csv sellers
+
+SELECT COUNT(*) FROM sellers;
