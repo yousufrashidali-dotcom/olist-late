@@ -15,6 +15,13 @@ CREATE TABLE orders (
 
 .import --csv --skip 1 data/olist_orders_dataset.csv orders
 
+UPDATE orders
+SET order_approved_at = NULLIF(order_approved_at, ''), 
+    order_delivered_carrier_date = NULLIF(order_delivered_carrier_date, ''),
+    order_delivered_customer_date = NULLIF(order_delivered_customer_date, '');
+
+
+
 SELECT COUNT(*) FROM orders;
 
 DROP TABLE IF EXISTS order_items;
