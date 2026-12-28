@@ -65,3 +65,34 @@ SELECT COUNT(*) AS row_count,
     COUNT(DISTINCT customer_unique_id) AS distinct_unique_customer_id
 FROM customers;
 
+SELECT order_status, COUNT(*) AS n
+FROM orders
+GROUP BY order_status
+ORDER BY n DESC;
+
+
+SELECT COUNT(*) AS n, strftime('%Y-%m', order_purchase_timestamp) AS months
+FROM orders
+GROUP BY months
+ORDER BY months;
+
+SELECT COUNT(*) AS n, strftime('%Y-%m', order_purchase_timestamp) AS months
+FROM orders
+GROUP BY months
+HAVING n < 100
+ORDER BY months;
+
+SELECT COUNT(*) AS traininf_orders_count
+FROM orders
+WHERE order_purchase_timestamp >= '2017-01-01'
+    AND order_purchase_timestamp < '2018-03-01';
+
+SELECT COUNT(*) AS validation_order_count
+FROM orders
+WHERE order_purchase_timestamp >= '2018-04-01'
+    AND order_purchase_timestamp < '2018-06-01';
+
+SELECT COUNT(*) AS test_order_count
+FROM orders
+WHERE order_purchase_timestamp >= '2018-06-01'
+    AND order_purchase_timestamp < '2018-09-01';
