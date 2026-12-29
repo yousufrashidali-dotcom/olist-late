@@ -96,3 +96,6 @@ SELECT COUNT(*) AS test_order_count
 FROM orders
 WHERE order_purchase_timestamp >= '2018-06-01'
     AND order_purchase_timestamp < '2018-09-01';
+
+SELECT COUNT(*) AS no_of_items, COUNT(DISTINCT order_id) AS no_of_distinct_orders
+FROM order_items;
